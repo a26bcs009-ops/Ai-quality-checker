@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Quality Checker</title>
+
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">✦ PromptCheck AI</div>
+        <span class="header-tag">STUDENT LEARNING TOOL</span>
+    </header>
+
+    <main class="container">
+
+        <!-- Introduction section -->
+        <section class="hero">
+            <span class="hero-label">✦ PROMPT ENGINEERING TOOL</span>
+            <h1>AI Prompt Quality Checker</h1>
+            <p>
+                Evaluate your AI prompts, discover missing components,
+                and improve your prompt engineering skills.
+            </p>
+        </section>
+
+        <!-- Main application -->
+        <section class="checker-layout">
+
+            <!-- Left side: Results -->
+            <div class="results-section">
+
+                <div class="section-heading">
+                    <h2>Prompt Analysis</h2>
+                    <p>Five essential components of a good prompt</p>
+                </div>
+
+                <!-- Score card -->
+                <div class="score-card">
+                    <div>
+                        <span class="small-label">YOUR PROMPT SCORE</span>
+                        <div class="score-number">
+                            <span id="score">0</span>
+                            <span class="out-of">/ 100</span>
+                        </div>
+                        <p id="rating" class="rating">Not checked yet</p>
+                    </div>
+
+                    <div class="score-icon">🎯</div>
+                </div>
+
+                <!-- Progress bar -->
+                <div class="progress-card">
+                    <div class="progress-heading">
+                        <span>Prompt Quality</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Component results -->
+                <div class="components-card">
+                    <h3>Component Checklist</h3>
+
+                    <div class="component" id="role">
+                        <div>
+                            <strong>Role</strong>
+                            <p>Defines who the AI should act as.</p>
+                        </div>
+                        <span class="status">—</span>
+                    </div>
+
+                    <div class="component" id="task">
+                        <div>
+                            <strong>Task</strong>
+                            <p>Explains what the AI should do.</p>
+                        </div>
+                        <span class="status">—</span>
+                    </div>
+
+                    <div class="component" id="context">
+                        <div>
+                            <strong>Context</strong>
+                            <p>Provides background information.</p>
+                        </div>
+                        <span class="status">—</span>
+                    </div>
+
+                    <div class="component" id="constraints">
+                        <div>
+                            <strong>Constraints</strong>
+                            <p>Specifies rules and limitations.</p>
+                        </div>
+                        <span class="status">—</span>
+                    </div>
+
+                    <div class="component" id="output">
+                        <div>
+                            <strong>Output Format</strong>
+                            <p>Defines how the answer should appear.</p>
+                        </div>
+                        <span class="status">—</span>
+                    </div>
+                </div>
+
+                <!-- Suggestions -->
+                <div class="suggestions-card">
+                    <h3>💡 Improvement Suggestions</h3>
+                    <div id="suggestions">
+                        <p class="suggestion-placeholder">
+                            Check your prompt to receive improvement suggestions.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right side: Prompt input -->
+            <div class="input-section">
+
+                <div class="input-card">
+
+                    <div class="input-heading">
+                        <span class="input-icon">✍️</span>
+                        <div>
+                            <h2>Enter Your Prompt</h2>
+                            <p>Write or paste your AI prompt below.</p>
+                        </div>
+                    </div>
+
+                    <label for="promptInput">Your AI Prompt</label>
+
+                    <textarea
+                        id="promptInput"
+                        placeholder="Example: Act as a professional teacher. Explain artificial intelligence to college students. Provide simple examples. Use bullet points and simple English..."
+                    ></textarea>
+
+                    <div class="character-info">
+                        <span>Write a clear and detailed prompt.</span>
+                        <span id="char-count">0 characters</span>
+                    </div>
+
+                    <p id="error-message" class="error-message"></p>
+
+                    <button id="checkBtn" class="check-button">
+                        ✦ Check Prompt
+                    </button>
+
+                    <div class="secondary-buttons">
+                        <button id="sampleBtn" class="sample-button">
+                            📄 Load Sample Prompt
+                        </button>
+
+                        <button id="clearBtn" class="clear-button">
+                            ↻ Clear
+                        </button>
+                    </div>
+
+                    <div class="info-box">
+                        <span>💡</span>
+                        <p>
+                            <strong>Pro Tip:</strong> A quality AI prompt
+                            should contain all five essential components
+                            to get better results.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="marks-info">
+                    <h3>How Scoring Works</h3>
+                    <div class="marks-row">
+                        <span>Each detected component</span>
+                        <strong>20 Marks</strong>
+                    </div>
+                    <div class="marks-row">
+                        <span>Total components</span>
+                        <strong>5</strong>
+                    </div>
+                    <div class="marks-row">
+                        <span>Maximum score</span>
+                        <strong>100 Marks</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PromptCheck AI | Learn • Practice • Improve</p>
+            <p>Designed for College Students 🎓</p>
+        </footer>
+
+    </main>
+
+    <!-- External JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>

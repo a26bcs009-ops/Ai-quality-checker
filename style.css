@@ -1,0 +1,572 @@
+
+/* ==============================
+   GENERAL STYLING
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fc;
+    color: #25304a;
+    min-height: 100vh;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    background: #ffffff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #5948d8;
+}
+
+.header-tag {
+    background: #eeecff;
+    color: #5948d8;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #6654db;
+    background: #eae7ff;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #222b45;
+}
+
+.hero p {
+    color: #788198;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   MAIN LAYOUT
+============================== */
+
+.checker-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.results-section,
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #858da1;
+}
+
+/* ==============================
+   COMMON CARD STYLING
+============================== */
+
+.score-card,
+.progress-card,
+.components-card,
+.suggestions-card,
+.input-card,
+.marks-info {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 22px rgba(40,50,90,0.06);
+}
+
+/* ==============================
+   SCORE CARD
+============================== */
+
+.score-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #6554df, #8776f3);
+    color: white;
+}
+
+.small-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    opacity: 0.85;
+}
+
+.score-number {
+    margin: 8px 0;
+    font-size: 45px;
+    font-weight: 800;
+}
+
+.out-of {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.rating {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.score-icon {
+    font-size: 55px;
+}
+
+/* ==============================
+   PROGRESS BAR
+============================== */
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#progress-percent {
+    color: #6654db;
+}
+
+.progress-track {
+    width: 100%;
+    height: 13px;
+    background: #ececf4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #27c78a, #69df9d);
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+
+/* ==============================
+   COMPONENT CHECKLIST
+============================== */
+
+.components-card h3,
+.suggestions-card h3,
+.marks-info h3 {
+    font-size: 17px;
+    margin-bottom: 17px;
+}
+
+.component {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 12px;
+    border: 1px solid #eceef4;
+    border-radius: 11px;
+    margin-bottom: 10px;
+    transition: 0.3s ease;
+}
+
+.component:last-child {
+    margin-bottom: 0;
+}
+
+.component strong {
+    font-size: 14px;
+}
+
+.component p {
+    color: #8a91a3;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.status {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* Detected component */
+
+.component.detected {
+    background: #eafff4;
+    border-color: #a5e9c4;
+}
+
+.component.detected .status {
+    color: #16a66a;
+}
+
+/* Missing component */
+
+.component.missing {
+    background: #fff0f0;
+    border-color: #ffcaca;
+}
+
+.component.missing .status {
+    color: #e74c5c;
+}
+
+/* ==============================
+   SUGGESTIONS
+============================== */
+
+.suggestion-placeholder {
+    font-size: 13px;
+    color: #9097a8;
+    line-height: 1.6;
+}
+
+.suggestion-item {
+    background: #fff8e8;
+    border-left: 4px solid #f3b63f;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.suggestion-item:last-child {
+    margin-bottom: 0;
+}
+
+.success-message {
+    background: #eafff4;
+    color: #168653;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* ==============================
+   INPUT SECTION
+============================== */
+
+.input-card {
+    padding: 25px;
+}
+
+.input-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.input-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #eeecff;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.input-heading h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.input-heading p {
+    font-size: 12px;
+    color: #858da1;
+}
+
+.input-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 245px;
+    resize: vertical;
+    border: 1.5px solid #e0e3ee;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    outline: none;
+    color: #333d55;
+    background: #fcfcff;
+    transition: 0.3s ease;
+}
+
+textarea:focus {
+    border-color: #7563e9;
+    box-shadow: 0 0 0 4px rgba(117,99,233,0.1);
+}
+
+.character-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    color: #9198a8;
+    margin: 10px 0 15px;
+}
+
+/* ==============================
+   ERROR MESSAGE
+============================== */
+
+.error-message {
+    color: #e04455;
+    font-size: 13px;
+    margin-bottom: 10px;
+    min-height: 0;
+}
+
+.error-message:not(:empty) {
+    background: #fff0f0;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.check-button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(120deg, #6252dc, #8976f2);
+    color: white;
+    font-size: 15px;
+    box-shadow: 0 5px 15px rgba(100,80,220,0.2);
+}
+
+.check-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(100,80,220,0.3);
+}
+
+.secondary-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.sample-button,
+.clear-button {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 12px;
+}
+
+.sample-button {
+    background: #eae8ff;
+    color: #5948d8;
+}
+
+.sample-button:hover {
+    background: #dcd7ff;
+    transform: translateY(-2px);
+}
+
+.clear-button {
+    background: #fff0f0;
+    color: #df5260;
+}
+
+.clear-button:hover {
+    background: #ffdddd;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   INFO BOX
+============================== */
+
+.info-box {
+    display: flex;
+    gap: 10px;
+    background: #f0f5ff;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 22px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #586784;
+}
+
+/* ==============================
+   MARKS INFORMATION
+============================== */
+
+.marks-info h3 {
+    margin-bottom: 15px;
+}
+
+.marks-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+.marks-row:last-child {
+    border-bottom: none;
+}
+
+.marks-row strong {
+    color: #6554df;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    text-align: center;
+    color: #8c93a5;
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 40px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 850px) {
+
+    .checker-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .input-section {
+        order: -1;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .header-tag {
+        font-size: 9px;
+        padding: 7px 10px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .score-card,
+    .progress-card,
+    .components-card,
+    .suggestions-card,
+    .input-card,
+    .marks-info {
+        padding: 17px;
+    }
+
+    .score-number {
+        font-size: 38px;
+    }
+
+    .score-icon {
+        font-size: 40px;
+    }
+
+    textarea {
+        min-height: 210px;
+        font-size: 13px;
+    }
+
+    .secondary-buttons {
+        flex-direction: column;
+    }
+}
